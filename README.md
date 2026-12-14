@@ -102,15 +102,67 @@ dla mieszanych: 22,2%.
 
 ## Model z embeddingami
 
-[UZUPEŁNIJ PO KROKU 23: opis, tabela wyników, porównanie z modelem bazowym]
+## Model z embeddingami
+
+Zamiast liczyć słowa, wielojęzyczny model `paraphrase-multilingual-MiniLM-L12-v2`
+zamienia tekst klienta na wektor 384 liczb oddający jego znaczenie. Na tych wektorach
+uczę tę samą regresję logistyczną. Model embeddingów jest wstępnie wytrenowany i nie
+widzi etykiet z moich danych.
 
 ## Porównanie modeli
 
-[UZUPEŁNIJ PO KROKU 23: tabela accuracy / macro F1 / skuteczność dla mieszanych]
+Ocena metodą walidacji krzyżowej (5 części × 3 powtórzenia = 15 ocen, ten sam podział
+dla obu modeli, średnia ± odchylenie):
+
+| | TF-IDF | Embeddingi |
+|---|---|---|
+| Accuracy | 0,658 ± 0,034 | 0,714 ± 0,047 |
+| Macro F1 | 0,654 ± 0,035 | 0,714 ± 0,046 |
+| Rozmowy zwykłe (457) | 69,8% | 75,5% |
+| Rozmowy mieszane (73) | 45,2% | 47,9% |
+
+Embeddingi dały średnio o ok. 5,6 p.p. wyższą accuracy i wygrały w 10 z 15 ocen, ale
+różnica (0,056 ± 0,066) jest porównywalna z rozrzutem wyników, więc przewaga jest
+prawdopodobna, a nie pewna. Na rozmowach mieszanych modele wypadły podobnie.
+
+**Uwaga o ocenie:** przy pojedynczym podziale 80/20 (106 rozmów testowych) wyszło odwrotnie:
+TF-IDF 68,9%, embeddingi 66,0%. Pokazuje to, jak bardzo wynik zależy od próby testowej
+przy tak małym zbiorze, i dlatego wyniki podaję z walidacji krzyżowej.
 
 ## Analiza błędów
 
-[UZUPEŁNIJ PO ANALIZIE BŁĘDÓW: 3-5 wzorców pomyłek z przykładami]
+## Analiza błędów
+
+Analizowałem predykcje modelu z embeddingami dla wszystkich 530 rozmów (każda oceniona
+modelem, który jej nie widział, walidacja 5-krotna). Model pomylił się w 150 rozmowach
+(28,3%). Błędy są rozproszone: najczęstsza para pomyłek to tylko 9 z 150 przypadków.
+Rozmowy mieszane mylą się dwa razy częściej (52,1% vs 24,5%), ale to ok. jednej czwartej
+wszystkich błędów (ok. 38 z 150).
+
+Ręcznie przeczytałem 28 błędnych rozmów: 15 z największą pewnością modelu i 15 losowych
+(2 powtórzyły się w obu grupach). Próba jest nielosowa, więc liczby są orientacyjne.
+
+| Wzorzec | Opis | Przykład | Liczba |
+|---|---|---|---|
+| Nakładające się kategorie | Reklamacja dotyczy tematu innej kategorii | `REK_3_14`: odwołanie od odmowy kredytu → model: kredyty | 8 |
+| Kanał zamiast tematu | Wzmianki o aplikacji, telefonie lub haśle ciągną model do logowania | `KON_1_12`: zmiana numeru telefonu → model: logowanie | 7 |
+| Słowo-klucz | "Karta" lub "kredyt" przesądza o wyniku | `KON_1_22`: opłata za kartę → model: karty (pewność 0,99) | 3 |
+| Niejasny lub rzadki temat | Model jest niepewny (pewność 0,3-0,6) | `KON_2_04`: sprawa konta po śmierci męża | 3 |
+| Wątpliwa etykieta | Podobne sytuacje mają różne etykiety | `KRE_2_29` i `LOG_1_29` | 3 |
+| Niejednoznaczne | Brak oczywistej przyczyny | | 4 |
+
+**Wnioski:**
+1. Duża część błędów wynika z **nakładania się definicji kategorii**, które sam ustaliłem
+   (np. `reklamacje` obejmują odwołania od decyzji kredytowych). Model dostaje zadanie,
+   w którym granice są nieostre nawet dla człowieka.
+2. Część błędów to **niespójne etykiety** (dwie niemal identyczne rozmowy z różnymi
+   etykietami). Dlatego 100% accuracy nie byłoby tu realnym celem.
+3. Model widzi tylko wiadomości klienta, więc odpowiedzi typu "Tak" czy "Dobrze" nie niosą
+   informacji. To świadoma decyzja projektowa, którą można sprawdzić w kolejnym eksperymencie.
+
+**Co bym poprawił:** rozdzielić rodzaj zgłoszenia (reklamacja, pytanie, awaria) od tematu
+(karta, kredyt, przelew), czyli przejść na klasyfikację wieloetykietową, oraz zweryfikować
+ręcznie próbę etykiet.
 
 ## Dashboard w Power BI
 
