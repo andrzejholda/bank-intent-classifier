@@ -1,0 +1,107 @@
+conversation_id;category;is_mixed;text;predicted;correct
+KON_3_11;konto_oplaty;False;Dzień dobry, prowadzę firmę i chciałbym zrezygnować z płatnego dodatku, który jest doliczany do konta Chyba jakieś ubezpieczenie rachunku Czy opłata zostanie zwrócona za bieżący miesiąc Rozumiem, rezygnuję;konto_oplaty;True
+KAR_3_02;karty;False;siema, karta mi nie wchodzi w necie, wali blad przy platnosci tak, jakis sklep z gadzetami z chin no pewnie, ale tylko na dzis jak sie da ok ogarne, dzieki;karty;True
+LOG_2_03;logowanie_bezpieczenstwo;False;Dzień dobry, chciałbym coś zgłosić Dzwonił do mnie pan z banku i mówił, że ktoś próbuje wypłacić moje pieniądze i muszę przelać je na bezpieczne konto Nie, na szczęście zacząłem się wahać;reklamacje;False
+LOG_3_30;logowanie_bezpieczenstwo;True;Dzień dobry, chciałbym wyłączyć płatne powiadomienia SMS i zostawić tylko te w aplikacji, bo kody SMS i tak nie zawsze dochodzą A czy mogę wtedy potwierdzać w aplikacji zamiast SMS Super, zmieniam;logowanie_bezpieczenstwo;True
+KON_1_09;konto_oplaty;False;DLACZEGO POBRALIŚCIE MI OPŁATĘ ZA WYPŁATĘ Z BANKOMATU!!! mialo byc za darmo no szybko nikt mi o tym nie mowil no to prosze;reklamacje;False
+KAR_2_01;karty;False;nie moge zaplacic w sklepie, telefonem aha, nic nie usuwalem;przelewy_platnosci;False
+PRZ_1_07;przelewy_platnosci;False;Dzień dobry, chciałabym odwołać zlecenie stałe na składkę A czy to zadziała od razu Dziękuję, zrobię to teraz;przelewy_platnosci;True
+KRE_2_14;kredyty_pozyczki;False;nie wiem czy dobrze zrobilem wczoraj podpisalem umowe pozyczki w aplikacji ale nie dostalem pieniedzy a wczoraj byl wolny dzien ok, poczekam;reklamacje;False
+PRZ_1_26;przelewy_platnosci;False;Dzień dobry, wysłałem przelew na konto firmy, a teraz okazuje się, że podałem zły rachunek. Co robić? Tak, wczoraj Dobrze, podaje nazwę firmy;reklamacje;False
+REK_3_28;reklamacje;True;Dzień dobry, przelew do odbiorcy poszedł na inne konto niż wpisałem, bo aplikacja podpowiedziała zły numer Nie, to bank chyba dodał;logowanie_bezpieczenstwo;False
+REK_1_19;reklamacje;False;Dzień dobry, chciałabym coś wyjaśnić Moja mama dostała mandat za brak biletu, a płaciła w aplikacji, i bank nie zwrócił jej pieniędzy 4,40 zł, tydzień temu;reklamacje;True
+KON_1_15;konto_oplaty;False;ej mozna dostac wyciag w papierze i to kosztuje no to chyba zostane przy pdf;konto_oplaty;True
+KRE_2_02;kredyty_pozyczki;False;czesc, chce kupic telewizor na raty, jak to dziala a trzeba cos placic na start ok, dzieki;przelewy_platnosci;False
+REK_2_04;reklamacje;False;zrobili mi dwa razy obciazenie za bilet na pociag!!! strona sie zawiesila i kliknalem drugi raz tak bo chce to miec zalatwione;reklamacje;True
+PRZ_2_06;przelewy_platnosci;False;dzień dobry, mam pytanie o polecenie zapłaty Dostawca prądu zgłosił polecenie zapłaty, a ja nie wyrażałam zgody Tak, ale nie wiedziałam, że to oznacza automatyczne pobieranie Poproszę o odwołanie;przelewy_platnosci;True
+KRE_1_12;kredyty_pozyczki;False;DLACZEGO macie tak dlugo z decyzja o kredycie!!! czekam juz 5 dni kazdy dzien to dla mnie strata nikt mi o tym nie mowil no dobra, zaraz wysle;przelewy_platnosci;False
+PRZ_2_20;przelewy_platnosci;False;dzien dobry, w czwartek wyslalem przelew a on nadal wisi jako oczekujacy, a minely juz 4 dni no ale poniedzialek juz jest Mam nadzieję, bo to czynsz;przelewy_platnosci;True
+REK_1_16;reklamacje;False;Witam, w zeszłym tygodniu składałam reklamację i nie dostałam żadnej informacji Bałam się, że sprawa zniknęła Poproszę, dziękuję;reklamacje;True
+KON_3_17;konto_oplaty;False;Dzień dobry, jestem rodzicem i chciałabym zmienić dane kontaktowe na koncie dziecka Chodzi o numer telefonu Dziękuję, zmieniam;konto_oplaty;True
+REK_2_09;reklamacje;False;yo, kasa mi zeszla za jakas apke ktorej nie uzywam nigdy tego nie kupowalem moze mlodsza siostra kliknela;przelewy_platnosci;False
+PRZ_1_24;przelewy_platnosci;True;Dzień dobry, płatność kartą w sklepie internetowym się nie powiodła, ale przelew z konta zrobiłem poprawnie Tak, bo karta nie przeszła, więc zapłaciłem przelewem. Ale teraz mam wrażenie, że karta została też obciążona A mogę ją jakoś zdjąć szybciej Rozumiem, dziękuję;karty;False
+KAR_3_03;karty;False;Dzień dobry, prowadzę jednoosobową firmę i potrzebuję karty firmowej dla pracownika z własnym limitem. Jaki limit mogę maksymalnie ustawić? Rozumiem, sprawdzę. Dziękuję.;karty;True
+KRE_1_24;kredyty_pozyczki;False;tak sobie mysle czy bank mogłby zmniejszyć mi oprocentowanie pożyczki splacam od 2 lat bez opoznien Dobra, czekam;kredyty_pozyczki;True
+PRZ_1_08;przelewy_platnosci;False;elo, czemu nie moge wyslac blikiem na telefon ze odbiorca nie ma uslugi ok to mu powiem, dzieki;przelewy_platnosci;True
+LOG_2_05;logowanie_bezpieczenstwo;False;Dzień dobry, w firmie mamy trzech użytkowników bankowości i jeden z nich zgubił telefon z aplikacją Zablokowałem, co dalej Dziękuję, zajmiemy się tym;logowanie_bezpieczenstwo;True
+LOG_3_16;logowanie_bezpieczenstwo;False;Dzień dobry, zgubiłem telefon w autobusie i nie wiem, czy ktoś może wejść w moje konto Tak, proszę A jeśli telefon się znajdzie;konto_oplaty;False
+KRE_3_02;kredyty_pozyczki;False;odmowili mi kredytu i nikt nie powiedzial dlaczego!!! to jakis zart, zarabiam normalnie no to co mam zrobic dobra, pokaz;kredyty_pozyczki;True
+PRZ_2_12;przelewy_platnosci;False;hej, kiedy sie wykona zlecenie stale na 15? a jak 15 to niedziela ok, dzieki;przelewy_platnosci;True
+KRE_3_15;kredyty_pozyczki;False;Dobry wieczór, chciałabym wiedzieć, czy mogę spłacić kredyt wcześniej bez dodatkowych kosztów A jaka będzie w moim przypadku Dziękuję, sprawdzę;kredyty_pozyczki;True
+LOG_3_08;logowanie_bezpieczenstwo;False;Dzień dobry, boję się, że ktoś zna moje dane do logowania Podałem je na stronie, która wyglądała jak banku, po linku z maila Zmieniłem. Czy są jakieś operacje;logowanie_bezpieczenstwo;True
+LOG_3_12;logowanie_bezpieczenstwo;False;aplikacja sie zawiesza na ekranie logowania po uruchomieniu restart pomogl;logowanie_bezpieczenstwo;True
+PRZ_1_13;przelewy_platnosci;False;Witam, czy mogę zmienić limit dzienny przelewów? Do ilu maksymalnie? Dziękuję bardzo;konto_oplaty;False
+REK_2_22;reklamacje;False;Dzień dobry, dwa tygodnie temu zapłaciłem kartą w warsztacie samochodowym za usługę, której nie wykonano Tak, odmówili zwrotu Mam, dołączę. Jak długo to potrwa;reklamacje;True
+LOG_1_14;logowanie_bezpieczenstwo;False;hej, nie dochodzą do mnie smsy z kodem do logowania tak, ale ostatnio zmienilem operatora restart pomogl, doszlo;logowanie_bezpieczenstwo;True
+PRZ_2_27;przelewy_platnosci;False;PRZELEW POSZEDL ZLE !!! kasa poszla nie tam gdzie trzeba wpisalem zly numer telefonu przy blik na telefon, to jakas obca osoba i co jak nie odda no dobra, zgłaszajcie;logowanie_bezpieczenstwo;False
+REK_3_25;reklamacje;False;halo, potrzebuje pomocy, chyba zostalem oszukany kupilem telefon z ogloszenia, zaplacilem kartą, a nie przyszedl tak, mam wszystko;karty;False
+REK_2_18;reklamacje;False;halo sprawdz moje konto bo nie dostalem zwrotu za buty z zalando podobnego sklepu, minelo 5 tygodni tak, mam maila;konto_oplaty;False
+KON_1_29;konto_oplaty;True;Dzień dobry, chcę zmienić adres e-mail przypisany do konta, bo ktoś mógł mieć dostęp do mojej skrzynki Czy to bezpieczne, żeby zostawić stare dane logowania Jest jedno nieznane, usunąłem;logowanie_bezpieczenstwo;False
+PRZ_1_15;przelewy_platnosci;False;Dzień dobry, mam trochę kłopot, nie rozumiem jednej rzeczy Z mojego konta zeszły dwie takie same kwoty tego samego dnia na rzecz tej samej firmy Nie, jedno, ale płatność pokazała błąd, więc zapłaciłem drugi raz Najpierw napiszę do sklepu, dziękuję;reklamacje;False
+KRE_2_26;kredyty_pozyczki;True;Dzień dobry, mam kartę kredytową i chciałbym zwiększyć jej limit, a przy okazji zapytać o spłatę Z 5 do 10 tysięcy Czy mogę ustawić automatyczną spłatę całości zadłużenia co miesiąc;kredyty_pozyczki;True
+LOG_3_06;logowanie_bezpieczenstwo;False;Dzień dobry, nie jestem pewna, czy robię dobrze Dostałam SMS z linkiem do strony banku, żeby potwierdzić dane. Strona wygląda jak prawdziwa Weszłam, ale nic nie wpisałam;logowanie_bezpieczenstwo;True
+LOG_2_06;logowanie_bezpieczenstwo;False;dostalam smsa z dopiskiem ze paczka wstrzymana i trzeba doplacic 1,50 zl przez link tak i wpisalam numer karty boje sie ze stracę pieniadze;karty;False
+KON_1_05;konto_oplaty;False;Dzień dobry, prowadzę działalność gospodarczą i chciałbym wiedzieć, jakie są opłaty za konto firmowe A czy za przelewy przychodzące coś się płaci Dziękuję, sprawdzę tabelę;konto_oplaty;True
+KRE_2_22;kredyty_pozyczki;False;Dzień dobry, zostałem wspólnikiem w firmie i chcemy wziąć kredyt na rozbudowę Tak, od czterech lat Czy decyzja będzie szybka;kredyty_pozyczki;True
+KRE_2_09;kredyty_pozyczki;False;DLACZEGO moj wniosek o kredyt dla firmy jest ciagle w weryfikacji!!! tydzien juz minal aha nie widzialem;kredyty_pozyczki;True
+KRE_2_28;kredyty_pozyczki;True;Witam, w ofercie kredytu widzę prowizję, a do tego opłatę za prowadzenie konta. Czy to się sumuje? Czy mogę uniknąć opłaty za konto A czy to wpływa na koszt kredytu;kredyty_pozyczki;True
+KON_1_08;konto_oplaty;False;Czy mogę zmienić adres korespondencyjny przez aplikację? A adres zamieszkania Ok, zrobię w aplikacji;logowanie_bezpieczenstwo;False
+KAR_2_18;karty;False;"Witam, co zrobić gdy w terminalu pojawia się komunikat ""transakcja odrzucona"" a środki na koncie są? Płaciłem za paliwo na stacji, 380 zł Aha, czyli to przez limit. Nie wiedziałem 1000 zł";przelewy_platnosci;False
+KON_1_01;konto_oplaty;False;Dzień dobry, chciałabym zamknąć swoje konto, bo przeprowadzam się za granicę Mam jeszcze kartę debetową i zlecenie stałe Dobrze, zrobię to dzisiaj;konto_oplaty;True
+LOG_2_11;logowanie_bezpieczenstwo;False;Dzień dobry, odebrałem telefon od kogoś, kto podał się za pracownika banku i zapytał o dane karty Podałem numer karty, ale nie kod z tyłu Tak, proszę;logowanie_bezpieczenstwo;True
+KON_2_03;konto_oplaty;False;Dzień dobry, potrzebuję konta w euro, bo dostaję wynagrodzenie od zagranicznego klienta Czy jest za to opłata A czy mogę z niego płacić kartą Dziękuję, sprawdzę ustawienia;przelewy_platnosci;False
+REK_1_10;reklamacje;False;Dzień dobry, mam wątpliwość co do jednej transakcji Płatność kartą za usługę, z której zrezygnowałam, a sprzedawca i tak pobrał pieniądze Tak, nie odpowiada;reklamacje;True
+LOG_3_01;logowanie_bezpieczenstwo;False;Dzień dobry, po aktualizacji aplikacji wyświetla mi się błąd i nie mogę się zalogować Pisze, że wymagana jest ponowna aktywacja urządzenia Zrobiłem to, wszystko działa. Dziękuję;logowanie_bezpieczenstwo;True
+KON_2_05;konto_oplaty;False;Witam, chciałbym założyć lokatę na 6 miesięcy, jak to zrobić Czy mogę ją zerwać wcześniej A jest jakaś opłata za założenie Dziękuję, zakładam;kredyty_pozyczki;False
+LOG_3_15;logowanie_bezpieczenstwo;False;hej, mam problem pisze ze token wygasl i nie moge potwierdzic przelewu po ponownym logowaniu dziala;logowanie_bezpieczenstwo;True
+KON_2_15;konto_oplaty;False;dzien dobry czy moge dostac zaswiadczenie ze od roku mam to konto potrzebuje po angielsku super, dziekuje;konto_oplaty;True
+REK_1_29;reklamacje;True;Dzień dobry, mam zastrzeżenia do harmonogramu kredytu i składam reklamację Rata jest wyższa niż w umowie, a nikt mnie nie informował A mogę poprosić o symulację niższej raty;kredyty_pozyczki;False
+REK_2_17;reklamacje;False;Pani konsultantko, jestem starszą osobą i chciałabym złożyć skargę na pracownika oddziału Pan nie chciał mi cierpliwie wytłumaczyć, jak zrobić przelew w aplikacji Dwa dni temu, oddział przy rynku;reklamacje;True
+KRE_1_02;kredyty_pozyczki;False;czesc, chce splacic kredyt wczesniej, jak to zrobic a czy bank pobiera jakas prowizje za to ok, sprawdze;kredyty_pozyczki;True
+REK_3_02;reklamacje;False;ktos ukradl mi karte i zrobil zakupy za 800 zl!!! tak szybko dwie platnosci w sklepie z elektronika, dzis rano;karty;False
+KAR_2_02;karty;False;Dzień dobry, coś jest nie tak z moją kartą Przy płatności terminal pisze, że karta jest uszkodzona Tak, chyba jest trochę porysowana Tak, proszę;karty;True
+KON_3_05;konto_oplaty;False;dlaczego pobrali mi 6 zl za wyplate z bankomatu a jak uniknac dzieki za info;reklamacje;False
+PRZ_1_14;przelewy_platnosci;False;no hej, nie moge nic wyslac wywala ze przekroczony limit faktycznie, a moge go podniesc git, dzieki;przelewy_platnosci;True
+KON_3_21;konto_oplaty;False;Dzień dobry, chciałabym zamknąć konto po zmarłym tacie i przenieść środki, ale nie wiem, od czego zacząć Czy mogę to zrobić sama, mam siostrę Dziękuję, umówię się;konto_oplaty;True
+REK_3_18;reklamacje;False;Dzień dobry, jestem studentką i wydaje mi się, że ktoś użył mojej karty do płatności w grze online 120 zł, w niedzielę Chyba brat, ale mówi, że nic nie robił;karty;False
+PRZ_2_09;przelewy_platnosci;False;coś jest nie tak z moim kontem, nie mogę nic zapłacić chciałam wysłać przelew a aplikacja pisze, że został wstrzymany do weryfikacji Tak, to zaliczka dla fachowca Dziękuję za radę;przelewy_platnosci;True
+KAR_3_10;karty;False;Dzień dobry, potrzebuję pomocy Nie pamiętam PIN-u do karty i trzy razy wpisałam błędny A blokada sama zniknie? Dziękuję, spróbuję.;karty;True
+PRZ_1_20;przelewy_platnosci;False;To skandal, przelew wyszedł z konta trzy razy! ma byc raz a wyszlo trzy razy bo sie nie ladowalo tak i to szybko;reklamacje;False
+KON_2_30;konto_oplaty;True;Dzień dobry, składam reklamację, bo mimo zamknięcia konta pobrano mi opłatę za kolejny miesiąc To powinno być zwrócone Jak długo to potrwa;reklamacje;False
+PRZ_2_30;przelewy_platnosci;False;no hej, mam taki problem chcialem wyslac kasę na telefon znajomemu, ale musze wpisac kod za kazdym razem a gdzie to jest spoko, dzieki;logowanie_bezpieczenstwo;False
+REK_2_03;reklamacje;False;Dzień dobry, chciałbym coś wyjaśnić Bankomat nie wydał mi gotówki, a z konta zeszło 300 zł Wczoraj wieczorem, bankomat w galerii handlowej, inny operator Dobrze, dziękuję;reklamacje;True
+LOG_2_24;logowanie_bezpieczenstwo;False;potrzebuje pomocy, wydaje mi sie ze zrobilem cos glupiego odpisalem na smsa i podalem kod ktory przyszedl widzisz cos podejrzanego;logowanie_bezpieczenstwo;True
+LOG_1_18;logowanie_bezpieczenstwo;False;Dzień dobry, czy mogę mieć jedno konto bankowości na dwóch telefonach? A czy to bezpieczne Dziękuję za informacje;logowanie_bezpieczenstwo;True
+LOG_1_24;logowanie_bezpieczenstwo;False;Witam, jak sprawdzić, czy ktoś logował się na moje konto? Widzę logowanie z Krakowa, a ja jestem w Warszawie Urządzenie znam, to mój komputer w pracy;logowanie_bezpieczenstwo;True
+KRE_2_29;kredyty_pozyczki;True;Dzień dobry, dostałem wiadomość, że ktoś złożył wniosek o pożyczkę na moje dane Nie, nie ja A jak odzyskam dostęp do aplikacji;logowanie_bezpieczenstwo;False
+KRE_2_24;kredyty_pozyczki;False;Dobry wieczór, mam wątpliwość co do oprocentowania w moim kredycie hipotecznym W umowie było 6,5 procent, a teraz widzę 7,3 Czy bank może to zmieniać bez pytania Dobrze, rozważę;kredyty_pozyczki;True
+REK_3_09;reklamacje;False;Dzień dobry, chciałam zareklamować kurs wymiany walut przy płatności za granicą Płatność w hotelu w Chorwacji, kurs był dużo gorszy niż w tabeli Tak, poproszę o wyliczenie;reklamacje;True
+KON_3_03;konto_oplaty;False;Dzień dobry, wyszłam za mąż i chciałabym zmienić nazwisko w banku A jeśli jeszcze nie mam nowego dowodu Rozumiem. A karta zostanie wymieniona? Dziękuję bardzo;konto_oplaty;True
+KAR_1_15;karty;True;Dzień dobry, mam problem z kartą, nie mogę nią zapłacić w sklepie internetowym, a wcześniej bez problemu Plastikową. I jeszcze jedno, wczoraj zrobiłam przelew na telefon i nie doszedł do odbiorcy Teraz przeszło, dziękuję;karty;True
+PRZ_3_05;przelewy_platnosci;False;nie wiem co sie stalo, ale czegos brakuje wczoraj mialo zejsc zlecenie na internet a nic nie zeszlo no tak, pensja doszla dopiero dzis przesune na 12;przelewy_platnosci;True
+KAR_1_03;karty;False;Witam. Chciałabym zmienić dzienny limit transakcji kartą, ponieważ planuję większy zakup. Do 8000 zł, na jeden dzień. Nie trzeba, już widzę tę opcję. Dziękuję.;karty;True
+KON_3_29;konto_oplaty;True;Dzień dobry, wyłączyłem powiadomienia SMS, a mimo to pobrano opłatę Ale wyłączyłem ją przed końcem Proszę przyjąć;logowanie_bezpieczenstwo;False
+PRZ_1_16;przelewy_platnosci;False;Dzień dobry, chciałam zapytać o przelew do rodziny w Niemczech W euro A ile to potrwa? Dziękuję bardzo, spróbuję.;przelewy_platnosci;True
+LOG_1_25;logowanie_bezpieczenstwo;False;mam pytanie do konsultanta czy moge podac swoje haslo zebyscie mi pomogli zalogowac aha, ok. to jak mi pomozecie;logowanie_bezpieczenstwo;True
+LOG_2_08;logowanie_bezpieczenstwo;False;Dzień dobry, mam dziwną sytuację W liście urządzeń zaufanych widzę telefon, którego nie rozpoznaję Nie, nikomu nie dawałem;logowanie_bezpieczenstwo;True
+PRZ_1_25;przelewy_platnosci;True;Dzień dobry, nie mogę zatwierdzić przelewu, aplikacja mówi że potrzebuję nowego urządzenia zaufanego Tak, kupiłem nowy telefon w zeszłym tygodniu Zrobiłem, ale pokazuje, że przelewy są zablokowane na 24 godziny Rozumiem, poczekam;logowanie_bezpieczenstwo;False
+REK_3_29;reklamacje;True;Dzień dobry, dostałem pismo o naliczeniu odsetek karnych od raty kredytu, ale zapłaciłem na czas Przelew zrobiłem w terminie, tylko bank odbiorcy księguje później Dołączę dziś;kredyty_pozyczki;False
+KRE_1_03;kredyty_pozyczki;False;Dzień dobry, mam pytanie dotyczące czegoś, co mnie niepokoi Dostałem pismo, że moja rata będzie wyższa od przyszłego miesiąca Czy mogę to jakoś obniżyć Poproszę o symulację;kredyty_pozyczki;True
+KAR_3_11;karty;False;Witam, na karcie firmowej mam ustawiony zbyt niski limit i nie mogę opłacić faktury dla dostawcy Limit dzienny to 2000 zł, faktura wynosi 6500 zł A jak nie mam uprawnień? Mam tylko rolę księgowego Skontaktuję się z szefem, dziękuję;karty;True
+KAR_3_14;karty;True;Dzień dobry, zastrzegłam kartę dwa dni temu i widzę, że pobrano opłatę. Czy zastrzeżenie jest płatne? Ale zgubiłam ją, to nie moja wina Poproszę;karty;True
+KRE_3_25;kredyty_pozyczki;True;Dzień dobry, mam pożyczkę i kartę kredytową i chciałabym zmienić termin spłaty obu Czy mogę ustawić oba na ten sam dzień Wybiorę 12. Dziękuję;kredyty_pozyczki;True
+REK_1_23;reklamacje;False;czy moge zlozyc reklamacje przez czat to chce tu za zakupy w sklepie nie dostalem towaru, zaplacilem karta 250;reklamacje;True
+KON_1_11;konto_oplaty;False;yo, jak zalozyc konto oszczednosciowe a to jest platne spoko, zakladam;konto_oplaty;True
+KAR_2_10;karty;False;Dzień dobry, potrzebuję pomocy w sprawie jednej rzeczy Mam kartę dla dziecka i chciałabym ustawić niski limit wydatków 200 zł miesięcznie wystarczy Poproszę;konto_oplaty;False
+KAR_2_04;karty;False;Co sie dzieje z moja karta?? Dzis rano platnosc przeszla a teraz nic nie dziala!!! ile mam czekac no tak kupilem sprzet do domu, i co teraz do 5000;karty;True
+KRE_3_19;kredyty_pozyczki;False;ile moge nadplacic na kredyt zeby nie bylo kar mam hipoteke od 3 lat ok, sprawdze;kredyty_pozyczki;True
+KAR_1_02;karty;False;czemu karta nie dziala zblizeniowo?? stoje w kolejce w sklepie tak do wczoraj wszystko ok aaa dzieki, zadzialalo;karty;True
+KON_2_11;konto_oplaty;False;coś mi nie gra z kontem Widzę, że saldo jest inne niż w historii operacji aha, to by się zgadzało;kredyty_pozyczki;False
+KAR_3_20;karty;False;zablokowalo mi karte po tym jak zaplacilem za bilety w aplikacji przewoznika. wkurza mnie to!! caly dzien w delegacji bez karty, co za bank no oczywiscie ze moje dziala, ale to bylo uciazliwe;karty;True
+PRZ_2_15;przelewy_platnosci;False;Dzień dobry, wysłałam przelew na konto wnuczki, ale nie wiem, czy poszedł A jak mogę to sprawdzić sama Rozumiem, dziękuję bardzo;przelewy_platnosci;True
+REK_3_16;reklamacje;False;Dzień dobry, mam wątpliwość Dostałam odpowiedź na reklamację, ale nie zgadzam się z nią, bo nie odniesiono się do moich argumentów Nie odpowiedziano na pytanie o dowody z nagrania rozmowy;reklamacje;True
+KAR_3_25;karty;True;Dzień dobry, kartę zastrzegłam, bo ktoś dzwonił jako konsultant i prosił o kody Podałam numer karty i kod z SMS-a, zanim się zorientowałam Jedną, na 150 zł;karty;True
+KRE_3_28;kredyty_pozyczki;True;Dzień dobry, próbuję podpisać umowę pożyczki, ale kod SMS nie przychodzi Zmieniłem numer tydzień temu, nie aktualizowałem Mam dostęp przez aplikację;logowanie_bezpieczenstwo;False
+KRE_3_27;kredyty_pozyczki;True;Dzień dobry, chcę wziąć pożyczkę, ale nie wiem, czy muszę mieć droższe konto A ile kosztuje taki pakiet To sprawdzę i wrócę do wniosku;kredyty_pozyczki;True
+LOG_3_24;logowanie_bezpieczenstwo;False;Dzień dobry, jestem właścicielem sklepu i pracownik zgłosił, że bankowość w jego telefonie się nie loguje Że urządzenie nieaktywne Wyślę zaproszenie;logowanie_bezpieczenstwo;True
+KAR_3_22;karty;False;Witam, czy jak wyjadę do USA, to muszę coś robić z kartą? A gdybym zgubił tam kartę? Dobra rada, dziękuję;karty;True
