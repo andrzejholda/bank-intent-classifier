@@ -1,186 +1,193 @@
 # Bank Intent Classifier
-# Klasyfikator intencji klientów banku
 
-Projekt klasyfikuje rozmowy klientów z czatem bankowym po polsku według tematu zgłoszenia
-(karty, przelewy, kredyty itd.). Taki system mógłby automatycznie kierować zgłoszenia
-do właściwego zespołu obsługi.
+A classifier for customer chats with a bank, written in Polish. It assigns each conversation to one of 6 topics (cards, transfers, loans, etc.). A system like this could route support requests to the right team automatically.
 
-**Stos:** Python (pandas, scikit-learn, sentence-transformers), PostgreSQL, SQL, Power BI.
+**Stack:** Python (pandas, scikit-learn, sentence-transformers), PostgreSQL, SQL, Power BI.
 
-## Cel i założenia
+## Goal and assumptions
 
-- **Zadanie:** dla całej rozmowy przewidzieć jedną z 6 kategorii.
-- **Dane wejściowe modelu:** tylko wiadomości klienta. Konsultant często sam nazywa
-  problem ("karta została zastrzeżona"), co ułatwiałoby zadanie, a w praktyce system
-  routingu widzi głównie to, co pisze klient.
-- **Ocena:** zbiór testowy 20% (106 rozmów), podział z zachowaniem proporcji kategorii.
+- **Task:** predict one of 6 categories for a whole conversation.
+- **Model input:** customer messages only. The agent often names the problem itself ("the card has been blocked"), which would make the task easier. In practice a routing system mostly sees what the customer writes.
+- **Evaluation:** 5-fold cross-validation repeated 3 times (15 runs), the same splits for both models. A single 80/20 split (106 test conversations) was used as a first check.
+- **Language:** the dataset is in Polish and the embedding model is multilingual, which is closer to the reality of a Polish bank than an English-only demo.
 
-## Dane
+## Data
 
-Dane są **w pełni syntetyczne**. Nie pochodzą z żadnego banku i nie zawierają prawdziwych
-danych osobowych. Wygenerowałem je modelem językowym (Claude) na podstawie promptów
-z folderu `prompts/`.
+The data is **fully synthetic**. It does not come from any bank and contains no real personal data. I generated it with a language model (Claude) using the prompts in `prompts/` (the prompts are in Polish because the data is in Polish).
 
 | | |
 |---|---|
-| Rozmowy | 530 |
-| Wiadomości | 3101 |
-| Średnia liczba wiadomości w rozmowie | 5,9 |
-| Rozmowy mieszane (wątek z innej kategorii) | 73 (ok. 14%) |
+| Conversations | 530 |
+| Messages | 3,101 |
+| Average messages per conversation | 5.9 |
+| Mixed conversations (a thread from another category) | 73 (about 14%) |
 
-**Kategorie:**
+**Categories** (names in the data are Polish):
 
-| Kategoria | Zakres | Rozmów |
-|---|---|---|
-| karty | blokada, zgubiona karta, limity, PIN, płatność zbliżeniowa | 80 |
-| przelewy_platnosci | przelew nie doszedł, zlecenia stałe, BLIK, błędny numer konta | 90 |
-| kredyty_pozyczki | wniosek, rata, wcześniejsza spłata, wakacje kredytowe | 90 |
-| konto_oplaty | prowizje, wyciągi, zmiana danych, zamknięcie konta | 90 |
-| logowanie_bezpieczenstwo | aplikacja, hasło, podejrzany SMS, oszustwo | 90 |
-| reklamacje | nieuznana transakcja, skargi, odwołania, status reklamacji | 90 |
+| Category | English | Scope | Conversations |
+|---|---|---|---|
+| `karty` | Cards | blocking, lost card, limits, PIN, contactless payments | 80 |
+| `przelewy_platnosci` | Transfers & payments | transfer not received, standing orders, BLIK, wrong account number | 90 |
+| `kredyty_pozyczki` | Loans | application, instalment, early repayment, payment holiday | 90 |
+| `konto_oplaty` | Account & fees | fees, statements, personal data changes, closing the account | 90 |
+| `logowanie_bezpieczenstwo` | Login & security | mobile app, password, suspicious SMS, fraud | 90 |
+| `reklamacje` | Complaints | unrecognised transaction, service complaints, appeals, complaint status | 90 |
 
-**Jak powstały dane:** dla każdej kategorii wygenerowałem 3 partie rozmów (po 30 sztuk,
-dla kart pierwsza partia miała 20). W promptach wymusiłem zróżnicowanie: różne style
-pisania (formalny, potoczny, literówki, brak polskich znaków), różne typy klientów,
-rozmowy mieszane oraz część rozmów z niejasną pierwszą wiadomością, bez słów kluczowych
-kategorii. Skrypt `src/validate_data.py` sprawdza format, kategorie, liczbę wiadomości,
-kolejność rozmówców i duplikaty ID, po czym łączy pliki w jeden zbiór.
+**How the data was created:** for each category I generated 3 batches of conversations (30 each; the first batch for cards had 20). The prompts forced variety: different writing styles (formal, colloquial, typos, no Polish diacritics), different customer types, mixed conversations, and a share of conversations whose first message is vague and has no category keywords. The script `src/validate_data.py` checks format, categories, message count, speaker order and duplicate IDs, then merges the files into one dataset.
 
-## Struktura repozytorium
+## Repository structure
 
 ```
-data/raw/          surowe pliki CSV z generowania (18 plików)
-data/processed/    połączony zbiór i predykcje modeli
-prompts/           prompty użyte do generowania danych
-sql/               zapytania eksploracyjne
-src/               skrypty w Pythonie
+data/raw/          raw CSV files from data generation (18 files)
+data/processed/    merged dataset and model predictions
+prompts/           prompts used to generate the data
+sql/               exploration queries
+src/               Python scripts
+dashboard/         Power BI file
+docs/              dashboard screenshots
 ```
 
-## Jak uruchomić
+## How to run
 
-1. Zainstaluj PostgreSQL i utwórz pustą bazę `bank_chats`.
-2. `python -m venv .venv`, aktywuj środowisko, potem `pip install -r requirements.txt`.
-3. Ustaw hasło do bazy w zmiennej środowiskowej: `$env:BANK_DB_PASSWORD="..."` (PowerShell).
-4. Uruchom kolejno:
-   - `python src/validate_data.py` (walidacja i połączenie plików)
-   - `python src/load_to_postgres.py` (załadowanie do bazy)
-   - `python src/train_baseline.py` (model bazowy)
-   - `python src/train_embeddings.py` (model z embeddingami)
+1. Install PostgreSQL and create an empty database `bank_chats`.
+2. `python -m venv .venv`, activate it, then `pip install -r requirements.txt`.
+3. Set the database password as an environment variable: `$env:BANK_DB_PASSWORD="..."` (PowerShell).
+4. Run in order:
+   - `python src/validate_data.py` (validation and merging of files)
+   - `python src/load_to_postgres.py` (load into the database)
+   - `python src/train_baseline.py` (baseline model, single split)
+   - `python src/train_embeddings.py` (embeddings model, single split)
+   - `python src/cross_validate.py` (cross-validated comparison of both models)
+   - `python src/error_analysis.py` (out-of-fold predictions for all 530 conversations, saved to Postgres and CSV)
+   - `python src/show_errors.py` (prints misclassified conversations for manual review)
 
-## Baza danych
+## Database
 
-Dane trafiają do dwóch tabel: `conversations` (jeden wiersz na rozmowę) i `messages`
-(jeden wiersz na wiadomość, z rolą klient/konsultant). Zapytania eksploracyjne
-(funkcje okna, CTE, JOIN) są w `sql/exploration.sql`.
+The data is loaded into two tables: `conversations` (one row per conversation) and `messages` (one row per message, with a customer/agent role). Exploration queries (window functions, CTEs, JOINs) are in `sql/exploration.sql`.
 
-**Obserwacje z eksploracji:**
-- Zbiór jest prawie zbalansowany (kategoria `karty` ma 80 rozmów, reszta po 90).
-- Rozmowy mieszane rozkładają się równomiernie na pary kategorii (1-3 rozmowy na parę).
-- Najczęstsze słowa w wiadomościach klientów to w dużej części zwroty grzecznościowe
-  ("dziękuję", "chciałbym"), wspólne dla wszystkich kategorii. Słowa charakterystyczne
-  widać w niektórych kategoriach (np. "przelew", "kredyt", "reklamację"), więc sygnał
-  istnieje, ale nie jest jedynym tropem.
+**Observations from exploration:**
+- The set is almost balanced (`karty` has 80 conversations, the rest 90).
+- Mixed conversations are spread evenly across category pairs (1-3 conversations per pair).
+- The most frequent words in customer messages are mostly polite phrases ("thank you", "I would like"), shared by all categories. Category-specific words show up in some categories (e.g. "transfer", "loan", "complaint"), so the signal exists but is not the only clue.
 
-## Model bazowy: TF-IDF + regresja logistyczna
+## Baseline model: TF-IDF + logistic regression
 
-[OPIS: jedno zdanie, jak działa. Wzór poniżej.]
+Text is turned into numbers (how often words and word pairs occur, with a lower weight for words that appear in almost every conversation), and a logistic regression is trained on them.
 
-Zamieniam tekst na liczby (jak często występują słowa i pary słów, z mniejszą wagą dla
-słów powtarzających się we wszystkich rozmowach), a następnie uczę regresję logistyczną.
+## Embeddings model
 
-| Kategoria | Precision | Recall | F1 |
-|---|---|---|---|
-| karty | 0,615 | 0,500 | 0,552 |
-| konto_oplaty | 0,800 | 0,667 | 0,727 |
-| kredyty_pozyczki | 0,765 | 0,722 | 0,743 |
-| logowanie_bezpieczenstwo | 0,714 | 0,833 | 0,769 |
-| przelewy_platnosci | 0,722 | 0,722 | 0,722 |
-| reklamacje | 0,545 | 0,667 | 0,600 |
+Instead of counting words, the multilingual model `paraphrase-multilingual-MiniLM-L12-v2` turns the customer text into a vector of 384 numbers that captures its meaning. I train the same logistic regression on these vectors. The embedding model is pre-trained and never sees the labels from my data.
 
-**Accuracy: 0,689, macro F1: 0,686.** Skuteczność dla rozmów zwykłych: 78,4%,
-dla mieszanych: 22,2%.
+## Model comparison
 
-## Model z embeddingami
+**Cross-validation** (5 folds × 3 repeats = 15 runs, identical splits for both models, mean ± standard deviation):
 
-## Model z embeddingami
-
-Zamiast liczyć słowa, wielojęzyczny model `paraphrase-multilingual-MiniLM-L12-v2`
-zamienia tekst klienta na wektor 384 liczb oddający jego znaczenie. Na tych wektorach
-uczę tę samą regresję logistyczną. Model embeddingów jest wstępnie wytrenowany i nie
-widzi etykiet z moich danych.
-
-## Porównanie modeli
-
-Ocena metodą walidacji krzyżowej (5 części × 3 powtórzenia = 15 ocen, ten sam podział
-dla obu modeli, średnia ± odchylenie):
-
-| | TF-IDF | Embeddingi |
+| | TF-IDF | Embeddings |
 |---|---|---|
-| Accuracy | 0,658 ± 0,034 | 0,714 ± 0,047 |
-| Macro F1 | 0,654 ± 0,035 | 0,714 ± 0,046 |
-| Rozmowy zwykłe (457) | 69,8% | 75,5% |
-| Rozmowy mieszane (73) | 45,2% | 47,9% |
+| Accuracy | 0.658 ± 0.034 | 0.714 ± 0.047 |
+| Macro F1 | 0.654 ± 0.035 | 0.714 ± 0.046 |
+| Single-topic conversations (457) | 69.8% | 75.5% |
+| Mixed conversations (73) | 45.2% | 47.9% |
 
-Embeddingi dały średnio o ok. 5,6 p.p. wyższą accuracy i wygrały w 10 z 15 ocen, ale
-różnica (0,056 ± 0,066) jest porównywalna z rozrzutem wyników, więc przewaga jest
-prawdopodobna, a nie pewna. Na rozmowach mieszanych modele wypadły podobnie.
+Embeddings gave about 5.6 pp higher accuracy on average and won in 10 of 15 runs. The difference (0.056 ± 0.066) is comparable to the spread of results, so the advantage is probable, not certain. On mixed conversations the models performed similarly.
 
-**Uwaga o ocenie:** przy pojedynczym podziale 80/20 (106 rozmów testowych) wyszło odwrotnie:
-TF-IDF 68,9%, embeddingi 66,0%. Pokazuje to, jak bardzo wynik zależy od próby testowej
-przy tak małym zbiorze, i dlatego wyniki podaję z walidacji krzyżowej.
+**Single 80/20 split** (106 test conversations, F1 per category):
 
-## Analiza błędów
+| Category | TF-IDF | Embeddings |
+|---|---|---|
+| `karty` | 0.552 | 0.765 |
+| `konto_oplaty` | 0.727 | 0.581 |
+| `kredyty_pozyczki` | 0.743 | 0.743 |
+| `logowanie_bezpieczenstwo` | 0.769 | 0.714 |
+| `przelewy_platnosci` | 0.722 | 0.588 |
+| `reklamacje` | 0.600 | 0.556 |
+| **Accuracy** | **0.689** | **0.660** |
 
-## Analiza błędów
+**Note on evaluation:** on this single split the result is the opposite of the cross-validated one (TF-IDF 68.9%, embeddings 66.0%). It shows how much the result depends on the test sample in such a small dataset, which is why I report cross-validated numbers.
 
-Analizowałem predykcje modelu z embeddingami dla wszystkich 530 rozmów (każda oceniona
-modelem, który jej nie widział, walidacja 5-krotna). Model pomylił się w 150 rozmowach
-(28,3%). Błędy są rozproszone: najczęstsza para pomyłek to tylko 9 z 150 przypadków.
-Rozmowy mieszane mylą się dwa razy częściej (52,1% vs 24,5%), ale to ok. jednej czwartej
-wszystkich błędów (ok. 38 z 150).
+## Error analysis
 
-Ręcznie przeczytałem 28 błędnych rozmów: 15 z największą pewnością modelu i 15 losowych
-(2 powtórzyły się w obu grupach). Próba jest nielosowa, więc liczby są orientacyjne.
+I analysed the predictions of the embeddings model for all 530 conversations (each one scored by a model that had not seen it, a single 5-fold pass). The model was wrong on 150 conversations (28.3%). Errors are spread out: the most frequent confusion pair is only 9 of 150 cases. Mixed conversations are misclassified twice as often (52.1% vs 24.5%), but they account for only about a quarter of all errors (about 38 of 150).
 
-| Wzorzec | Opis | Przykład | Liczba |
+(The 71.7% accuracy of this single pass differs slightly from the 71.4% cross-validation mean because these are two different procedures.)
+
+I manually read 28 misclassified conversations: the 15 with the highest model confidence and 15 random ones (2 appeared in both groups). The sample is not random, so the counts are indicative.
+
+| Pattern | Description | Example | Count |
 |---|---|---|---|
-| Nakładające się kategorie | Reklamacja dotyczy tematu innej kategorii | `REK_3_14`: odwołanie od odmowy kredytu → model: kredyty | 8 |
-| Kanał zamiast tematu | Wzmianki o aplikacji, telefonie lub haśle ciągną model do logowania | `KON_1_12`: zmiana numeru telefonu → model: logowanie | 7 |
-| Słowo-klucz | "Karta" lub "kredyt" przesądza o wyniku | `KON_1_22`: opłata za kartę → model: karty (pewność 0,99) | 3 |
-| Niejasny lub rzadki temat | Model jest niepewny (pewność 0,3-0,6) | `KON_2_04`: sprawa konta po śmierci męża | 3 |
-| Wątpliwa etykieta | Podobne sytuacje mają różne etykiety | `KRE_2_29` i `LOG_1_29` | 3 |
-| Niejednoznaczne | Brak oczywistej przyczyny | | 4 |
+| Overlapping categories | A complaint concerns a topic from another category | `REK_3_14`: appeal against a loan refusal → model: loans | 8 |
+| Channel instead of topic | Mentions of the app, phone or password pull the model towards login | `KON_1_12`: phone number change → model: login | 7 |
+| Keyword | "Card" or "loan" decides the outcome | `KON_1_22`: card fee → model: cards (confidence 0.99) | 3 |
+| Vague or rare topic | The model is unsure (confidence 0.3-0.6) | `KON_2_04`: account matters after a husband's death | 3 |
+| Doubtful label | Similar situations carry different labels | `KRE_2_29` and `LOG_1_29` | 3 |
+| Unclear | No obvious cause | | 4 |
 
-**Wnioski:**
-1. Duża część błędów wynika z **nakładania się definicji kategorii**, które sam ustaliłem
-   (np. `reklamacje` obejmują odwołania od decyzji kredytowych). Model dostaje zadanie,
-   w którym granice są nieostre nawet dla człowieka.
-2. Część błędów to **niespójne etykiety** (dwie niemal identyczne rozmowy z różnymi
-   etykietami). Dlatego 100% accuracy nie byłoby tu realnym celem.
-3. Model widzi tylko wiadomości klienta, więc odpowiedzi typu "Tak" czy "Dobrze" nie niosą
-   informacji. To świadoma decyzja projektowa, którą można sprawdzić w kolejnym eksperymencie.
+**Conclusions:**
+1. A large part of the errors comes from **overlapping category definitions** that I set myself (e.g. `reklamacje` includes appeals against credit decisions). The model gets a task with fuzzy boundaries, even for a human.
+2. Some errors are **inconsistent labels** (two almost identical conversations with different labels). That is why 100% accuracy would not be a realistic goal.
+3. The model sees only customer messages, so agent replies such as "Yes" or "Fine" carry no information. This was a deliberate design decision that can be tested in a follow-up experiment.
 
-**Co bym poprawił:** rozdzielić rodzaj zgłoszenia (reklamacja, pytanie, awaria) od tematu
-(karta, kredyt, przelew), czyli przejść na klasyfikację wieloetykietową, oraz zweryfikować
-ręcznie próbę etykiet.
+**What I would improve:** separate request type (complaint, question, fault) from topic (card, loan, transfer), i.e. move to multi-label classification, and manually verify a sample of labels.
 
-## Dashboard w Power BI
+## Power BI dashboard
 
-[UZUPEŁNIJ PO KROKU Z POWER BI: screeny i krótki opis stron]
+Data comes from Postgres (tables `conversations` and `predictions`). File: `dashboard/bank_classifier.pbix`.
 
-## Ograniczenia
+| Page | What it shows |
+|---|---|
+| Data overview | Number of conversations, mixed conversations, category distribution, average conversation length |
+| Comparison of models | Accuracy of both models overall, by category and by conversation type (single or mixed topic) |
+| Confusion matrix | Which categories the model confuses with which |
+| Model errors | List of misclassified conversations with text, sorted by model confidence |
+| Business insights & recommendations | Accuracy by model confidence, key findings and recommendations |
 
-- **Dane syntetyczne.** Rozmowy wygenerował model językowy, więc są czystsze i bardziej
-  schematyczne niż prawdziwe. Wyniki nie przekładają się wprost na prawdziwe dane banku.
-- **Mały zbiór testowy** (106 rozmów, w tym niewiele mieszanych). Pojedyncza rozmowa
-  zmienia wynik o prawie 1 punkt procentowy, więc wyniki są orientacyjne.
-- **Etykiety nadane przy generowaniu.** Kategorię rozmowy wyznaczał prompt, nie ręczna
-  weryfikacja. W rozmowach mieszanych to, która kategoria "dominuje", bywa subiektywne,
-  więc część pomyłek modelu może wynikać z niejednoznacznych etykiet.
-- Jedna etykieta na rozmowę. W rzeczywistości zgłoszenie może dotyczyć kilku tematów.
+![Data overview](docs/page1.png)
+![Comparison of models](docs/page2.png)
+![Confusion matrix](docs/page3.png)
+![Model errors](docs/page4.png)
+![Business insights & recommendations](docs/page5.png)
+![](docs/page6.png)
 
-## Możliwe rozszerzenia
+## Business insights & recommendations
 
-- Klasyfikacja wieloetykietowa (jedna rozmowa może mieć kilka tematów)
-- Porównanie z klasyfikacją zero-shot przez model językowy
-- Ręczna weryfikacja próby etykiet i ocena ich jakości
+**Key findings**
+- Embeddings reach 71.4% accuracy (cross-validated, ±4.7 pp) vs 65.8% for TF-IDF (±3.4 pp). The gap is likely real but within the spread of results.
+- In a single 5-fold pass, 28.3% of conversations are misclassified (150 of 530). Errors are spread across many category pairs.
+- Mixed-topic conversations are misclassified twice as often (52% vs 25%), but about three quarters of all errors still come from single-topic conversations.
+- Model confidence is informative:
+
+| Confidence | Conversations | Accuracy |
+|---|---|---|
+| below 0.5 | 125 | 0.51 |
+| 0.5 to 0.7 | 143 | 0.66 |
+| 0.7 to 0.9 | 166 | 0.82 |
+| 0.9 and above | 96 | 0.90 |
+
+  About 73% of all errors come from the roughly half of conversations with confidence below 0.7 (estimate from rounded values).
+
+**What the errors show** (manual review of 28 misclassified conversations)
+- Complaints overlap with several other categories: a complaint about a card payment is both a complaint and a card issue.
+- Mentions of the app, phone or password tend to pull conversations towards "login & security" even when the topic is something else.
+- Some similar conversations carry different labels, so part of the error is label noise, not model weakness.
+
+**Recommendations**
+1. Start with the model suggesting a category to an agent. Overall accuracy of about 7 in 10 is too low for fully automatic routing.
+2. Then auto-route only above a confidence threshold of 0.7: this covers about half of conversations (262 of 530) at roughly 85% accuracy. Send the rest to an agent (accuracy there is only about 59%). Even above 0.9 about 1 in 10 is wrong, so keep spot checks. The threshold should be tuned on real data against the cost of a misrouted request.
+3. Separate request type (complaint, question, fault) from topic (card, loan, transfer), i.e. move to multi-label classification.
+4. Review and relabel inconsistent examples before retraining.
+5. Validate on real, anonymised conversations before drawing business conclusions: this dataset is synthetic.
+
+## Limitations
+
+- **Synthetic data.** The conversations were generated by a language model, so they are cleaner and more formulaic than real ones. The results do not transfer directly to real bank data.
+- **Small dataset.** 530 conversations, of which only 73 are mixed. Even with cross-validation, results are indicative, and a single test split of 106 conversations moves the score by almost 1 percentage point per conversation.
+- **Labels assigned at generation time.** The category of a conversation was set by the prompt, not by manual verification. In mixed conversations, which category "dominates" can be subjective, so part of the model's errors may come from ambiguous labels.
+- **One label per conversation.** In reality a request can concern several topics.
+- **Error analysis sample.** Based on 28 manually read conversations, half of them chosen by highest model confidence, so the pattern counts are indicative.
+
+## Possible extensions
+
+- Multi-label classification (one conversation can have several topics)
+- Comparison with zero-shot classification by a language model
+- Manual verification of a sample of labels and an assessment of label quality
+- Testing whether including agent messages improves accuracy
